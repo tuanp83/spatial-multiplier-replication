@@ -36,9 +36,9 @@ def lop(cot, cmap_ten, ax, nhan, so_lop=6, dinh_dang="{:.1f}"):
     norm = BoundaryNorm(bien, cmap.N)
     thieu = g[g[cot].isna()]
     if len(thieu):
-        thieu.plot(ax=ax, color=XAM, edgecolor=VIEN, linewidth=0.1, hatch="////")
+        thieu.plot(ax=ax, color=XAM, edgecolor=VIEN, linewidth=0.1, hatch="////", rasterized=True)
     g[g[cot].notna()].plot(ax=ax, column=cot, cmap=cmap, norm=norm,
-                           edgecolor=VIEN, linewidth=0.1)
+                           edgecolor=VIEN, linewidth=0.1, rasterized=True)
     sm = plt.cm.ScalarMappable(cmap=cmap, norm=norm)
     cb = plt.colorbar(sm, ax=ax, orientation="horizontal", fraction=0.04, pad=0.02,
                       ticks=bien, spacing="uniform")
@@ -81,7 +81,7 @@ NE = gpd.read_file(os.path.join(RAW, "ne_10m_admin_0_countries.geojson"))
 TS = NE[NE["NAME"] == "Spratly Is."]
 for ax in axs:
     ia = ax.inset_axes([-0.02, 0.27, 0.30, 0.34])
-    VN0.plot(ax=ia, color="#bdbdbd", edgecolor="none")
+    VN0.plot(ax=ia, color="#bdbdbd", edgecolor="none", rasterized=True)
     TS.plot(ax=ia, color="#636363", edgecolor="#636363", linewidth=0.6)
     ia.plot([111.2, 111.6, 112.0, 112.3, 112.7], [16.5, 16.9, 16.3, 16.0, 16.6], ls="none", marker="s", ms=1.6, color="#636363")
     ia.plot([114.3, 114.9, 115.5], [10.4, 10.9, 9.9], ls="none", marker="s", ms=1.6, color="#636363")
@@ -93,6 +93,6 @@ for ax in axs:
     for sp_ in ia.spines.values(): sp_.set_linewidth(0.4); sp_.set_color("#777777")
     ia.set_facecolor("white")
 fig.tight_layout(w_pad=0.6)
-fig.savefig(OUT + ".pdf")
+fig.savefig(OUT + ".pdf", dpi=300)   # polygons rasterized at 300 dpi; text and axes stay vector
 fig.savefig(OUT + ".png", dpi=200)
 print("done map", n_thieu)

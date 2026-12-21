@@ -56,9 +56,9 @@ try:
     import geopandas as gpd
     g = gpd.read_file(os.path.join(UD, "..", "data", "v2", "don_vi.gpkg")); gid = np.load(os.path.join(UD, "ket_qua_a22_2022_co_ban_gid.npy"))
     u = C["2022_co_ban|hac100|u"]; m = dict(zip(gid, u)); g["u"] = g.GID_2.map(m); v = np.nanpercentile(np.abs(g.u), 97)
-    fig, a = plt.subplots(figsize=(3.6, 5.6)); g.plot(column="u", cmap="RdBu_r", vmin=-v, vmax=v, ax=a, linewidth=0.05, edgecolor="#ffffff",
+    fig, a = plt.subplots(figsize=(3.6, 5.6)); g.plot(column="u", cmap="RdBu_r", vmin=-v, vmax=v, ax=a, linewidth=0.05, edgecolor="#ffffff", rasterized=True,
                                                        missing_kwds=dict(color="#eeeeee"), legend=True, legend_kwds=dict(shrink=0.5, label="residual"))
-    a.set_axis_off(); fig.tight_layout(); fig.savefig(os.path.join(H, "fig_phan_du.pdf")); fig.savefig(os.path.join(H, "fig_phan_du.png"), dpi=200)
+    a.set_axis_off(); fig.tight_layout(); fig.savefig(os.path.join(H, "fig_phan_du.pdf"), dpi=300); fig.savefig(os.path.join(H, "fig_phan_du.png"), dpi=200)
 except Exception as e:
     print("map:", e)
 # ---- specification chart
