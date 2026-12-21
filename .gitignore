@@ -1,0 +1,9 @@
+data/
+logs/
+simulations/ket_qua/
+application/ket_qua_*
+data_build/ket_qua_*
+tables_figures/*.pdf
+tables_figures/*.png
+__pycache__/
+.DS_Store
